@@ -20,7 +20,7 @@
   --ko:'Gowun Batang','Nanum Myeongjo','Apple SD Gothic Neo',serif;
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--zh);-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden;background:var(--paper);color:var(--ink);font-family:var(--zh);-webkit-tap-highlight-color:transparent}
 body{padding-top:env(safe-area-inset-top,0px)}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -121,6 +121,9 @@ button{cursor:pointer}
 .bubble::after{content:"";position:absolute;left:50%;bottom:-7px;width:12px;height:12px;background:var(--sheet);border-right:1.5px solid var(--line);border-bottom:1.5px solid var(--line);transform:translateX(-50%) rotate(45deg)}
 .bubble small{display:block;color:var(--ink-2);font-size:.85rem}
 .brand-wrap{display:flex;align-items:center;gap:8px}
+.deck-seg{margin-bottom:12px}
+.import-btn{display:flex;width:100%;margin-top:8px}
+.credit{color:var(--ink-2);font-size:.75rem;text-align:center;margin:14px 0 0}
 .inbox-add{background:var(--sheet);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:14px}
 .inbox-item{padding:12px 16px;border-bottom:1px solid var(--line)}
 .inbox-item:last-child{border-bottom:none}
@@ -186,6 +189,19 @@ const store = (() => {
       if (id) writeLocal(c, items.map(x => x.id === id ? { ...x, ...data, updatedAt: now } : x));
       else writeLocal(c, [{ ...data, id: crypto.randomUUID(), createdAt: now, updatedAt: now }, ...items]);
     },
+    async saveMany(c, list) {
+      const now = Date.now();
+      if (fb) {
+        const { f, db } = fb;
+        for (let i = 0; i < list.length; i += 400) {
+          const batch = f.writeBatch(db);
+          list.slice(i, i + 400).forEach(item => batch.set(f.doc(f.collection(db, COL_PREFIX + c)), { ...item, createdAt: now, updatedAt: now }));
+          await batch.commit();
+        }
+        return;
+      }
+      writeLocal(c, [...list.map(item => ({ ...item, id: crypto.randomUUID(), createdAt: now, updatedAt: now })), ...readLocal(c)]);
+    },
     async remove(c, id) {
       if (fb) return fb.f.deleteDoc(fb.f.doc(fb.db, COL_PREFIX + c, id));
       writeLocal(c, readLocal(c).filter(x => x.id !== id));
@@ -235,7 +251,7 @@ async function speak(text) {
 }
 
 const LEVELS = { 格式體: 'formal', 敬語: 'polite', 半語: 'casual' };
-const POS = ['名詞', '動詞', '形容詞', '副詞', '助詞', '連接詞', '感嘆詞', '其他'];
+const POS = ['名詞', '動詞', '形容詞', '副詞', '代名詞', '冠形詞', '依存名詞', '補助用言', '數詞', '助詞', '連接詞', '感嘆詞', '專有名詞', '其他'];
 const KINDS = { drama: '韓劇', song: '歌曲', variety: '綜藝', other: '其他' };
 const KIND_ICON = { drama: 'ph-television-simple', song: 'ph-music-notes', variety: 'ph-microphone-stage', other: 'ph-bookmark-simple' };
 
@@ -504,6 +520,8 @@ function App() {
   const [q, setQ] = useState('');
   const [tag, setTag] = useState('');
   const [src, setSrc] = useState('');
+  const [deck, setDeck] = useState('mine');
+  const [importing, setImporting] = useState(false);
   const [viewId, setViewId] = useState(null);
   const [editing, setEditing] = useState(() => shared?.kind === 'word'
     ? { type: 'word', korean: shared.text, resources: shared.url ? [{ url: shared.url, note: shared.title }] : [] }
@@ -517,20 +535,39 @@ function App() {
     }).catch(err => setError('連線失敗：' + err.message));
     return () => unsubs.forEach(u => u && u());
   }, []);
-  useEffect(() => { setTag(''); setSrc(''); }, [tab]);
+  useEffect(() => { setTag(''); setSrc(''); }, [tab, deck]);
 
-  const ofTab = entries.filter(e => e.type === tab);
+  const isBase = tab === 'word' && deck !== 'mine';
+  const ofTab = entries.filter(e => e.type === tab && (tab !== 'word' || (isBase ? e.deck === deck : !e.deck)));
+  const baseCount = entries.filter(e => e.deck === 'nikl-a').length;
   const sources = uniq(ofTab.map(e => e.source?.title));
   const tags = uniq(ofTab.flatMap(e => e.tags || []));
   const shown = useMemo(() => ofTab
     .filter(e => !tag || (e.tags || []).includes(tag))
     .filter(e => !src || e.source?.title === src)
     .filter(e => !q || [e.korean, e.meaning, e.hanja, e.romanization, e.notes, e.formula, e.examples, e.conjugations]
-      .join(' ').toLowerCase().includes(q.toLowerCase())), [entries, tab, tag, src, q]);
+      .join(' ').toLowerCase().includes(q.toLowerCase()))
+    .sort((a, b) => isBase ? (a.order || 0) - (b.order || 0) : 0), [entries, tab, deck, tag, src, q]);
   const viewing = entries.find(e => e.id === viewId);
 
   const saveEntry = async d => { await store.save('entries', d); setEditing(null); };
   const quickAdd = async d => { await store.save('entries', { ...emptyEntry(tab), ...d }); toast(`Polly 記住了：${d.korean}`); };
+  const importBase = async () => {
+    if (!confirm('匯入國立國語院「學習用詞彙」A 級單字？')) return;
+    setImporting(true);
+    try {
+      const res = await fetch('vocab-nikl-a.json');
+      if (!res.ok) throw new Error('找不到詞彙檔');
+      const data = await res.json();
+      await store.saveMany('entries', data.entries.map(({ korean, meaning, hanja, pos, notes, order }) =>
+        ({ ...emptyEntry('word'), korean, meaning, hanja, pos, notes, order, deck: data.deck })));
+      toast(`Polly 記住了 ${data.entries.length} 個基礎單字`);
+    } catch (err) {
+      toast('匯入失敗：' + err.message);
+    } finally {
+      setImporting(false);
+    }
+  };
   const del = async e => { if (!confirm(`刪除「${e.korean}」？`)) return; setViewId(null); await store.remove('entries', e.id); };
 
   if (error) return html`<div class="wrap"><div class="empty">${error}<br/>請檢查 Firebase 設定</div></div>`;
@@ -543,7 +580,11 @@ function App() {
     </header>
 
     ${tab === 'inbox' ? html`<${Inbox} inbox=${inbox} entries=${entries} shared=${shared?.kind === 'inbox' ? shared : null} />` : html`
-      <${QuickAdd} entries=${entries} onAdd=${quickAdd} />
+      ${tab === 'word' && html`<div class="seg deck-seg">
+        <button class=${deck === 'mine' ? 'on' : ''} onClick=${() => setDeck('mine')}>我撿的</button>
+        <button class=${deck === 'nikl-a' ? 'on' : ''} onClick=${() => setDeck('nikl-a')}>基礎詞彙${baseCount ? ` ${baseCount}` : ''}</button>
+      </div>`}
+      ${!isBase && html`<${QuickAdd} entries=${entries} onAdd=${quickAdd} />`}
       <div class="search"><i class="ph ph-magnifying-glass"></i>
         <input value=${q} onInput=${e => setQ(e.target.value)} placeholder=${tab === 'word' ? '搜尋單字、意思、漢字' : '搜尋句型、例句'} /></div>
       ${sources.length > 0 && html`<div class="chips">${sources.map(s => html`
@@ -556,14 +597,19 @@ function App() {
           <div class="row-zh">${e.meaning}</div>
           <div class="meta">
             ${e.level && html`<span class=${'lv ' + LEVELS[e.level]}>${e.level}</span>`}
+            ${isBase && e.pos && html`<span>${e.pos}</span>`}
             ${e.source?.title && html`<span><i class=${'ph ' + KIND_ICON[e.source.kind || 'other']}></i> ${e.source.title}${e.source.detail ? ' ' + e.source.detail : ''}</span>`}
             ${(e.resources || []).length > 0 && html`<span><i class="ph ph-link"></i> ${e.resources.length}</span>`}
           </div>
         </button>`)}</div>`
         : ofTab.length ? html`<${PollySays}>找不到耶，換個關鍵字試試？<//>`
+          : isBase
+            ? html`<${PollySays}>要不要先學最常用的 925 個單字？<small>韓國國立國語院整理的初級詞彙，已附中文意思和漢字</small><//>
+              <button class="btn primary import-btn" disabled=${importing} onClick=${importBase}><i class="ph ph-download-simple"></i>${importing ? '匯入中…' : '匯入基礎詞彙'}</button>`
           : tab === 'word'
             ? html`<${PollySays}>還沒有單字耶，教我說點什麼吧？<small>在上面輸入「설레다 / 心動 / 第3集」</small><//>`
             : html`<${PollySays}>還沒有句型耶<small>點右下角，新增第一個句型</small><//>`}
+      ${isBase && baseCount > 0 && html`<p class="credit">출처：국립국어원「한국어 학습용 어휘 목록」（2003），공공누리 제1유형</p>`}
       <button class="fab" aria-label="新增" onClick=${() => setEditing({ type: tab })}><i class="ph ph-plus"></i></button>
     `}
 
