@@ -124,6 +124,45 @@ button{cursor:pointer}
 .deck-seg{margin-bottom:12px}
 .import-btn{display:flex;width:100%;margin-top:8px}
 .credit{color:var(--ink-2);font-size:.75rem;text-align:center;margin:14px 0 0}
+.practice-due{display:flex;align-items:center;gap:12px;background:var(--sheet);border:1px solid var(--line);border-radius:18px;padding:12px 16px;margin-bottom:16px}
+.practice-due b{display:block;font-size:1.05rem}
+.practice-due small{color:var(--ink-2)}
+.mode-row{display:flex;align-items:center;gap:14px}
+.mode-row > .ph:first-child{font-size:1.8rem;color:var(--deep)}
+.mode-row > div{flex:1}
+.mode-name{font-size:1.1rem;font-weight:700;color:var(--deep)}
+.mode-desc{color:var(--ink-2);font-size:.9rem}
+.quiz-top{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.progress{flex:1;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.progress div{height:100%;background:var(--celadon);transition:width .3s}
+.progress-num{color:var(--ink-2);font-size:.85rem;min-width:3.2em;text-align:right}
+.quiz-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;min-height:260px;background:var(--sheet);border:1px solid var(--line);border-radius:22px;padding:24px 16px;text-align:center}
+.quiz-card.static{min-height:200px}
+.quiz-ko{font-family:var(--ko);font-size:2.6rem;font-weight:700;line-height:1.25;word-break:keep-all}
+.quiz-ko.small{font-size:1.6rem}
+.quiz-zh{font-size:1.3rem}
+.quiz-back{display:flex;flex-direction:column;gap:4px}
+.quiz-tools{display:flex;justify-content:center;margin:12px 0}
+.options{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.opt{text-align:left;border:1.5px solid var(--line);background:var(--sheet);border-radius:14px;padding:14px 16px;font-size:1.05rem;min-height:52px}
+.opt.right{border-color:var(--deep);background:var(--cel-soft);color:var(--deep);font-weight:700}
+.opt.wrong{border-color:#B5584F;background:#F6E4E1;color:#8E3B33}
+.opt.dim{opacity:.55}
+.listen{width:96px;height:96px;border-radius:50%;border:none;background:var(--deep);color:#fff;font-size:2.4rem;display:flex;align-items:center;justify-content:center}
+.link-btn{border:none;background:none;color:var(--deep);text-decoration:underline;padding:4px}
+.dict-input{margin-top:16px}
+.dict-input input{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;font-size:1.3rem;background:var(--input);outline:none;text-align:center}
+.dict-input input:focus{border-color:var(--celadon)}
+.dict-result{margin-top:14px;border-radius:14px;padding:14px;text-align:center;line-height:1.6}
+.dict-result.ok{background:var(--cel-soft);color:var(--deep)}
+.dict-result.ng{background:#F6E4E1;color:#8E3B33}
+.done-actions{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.done-actions.row2{flex-direction:row}
+.done-actions .btn{justify-content:center;min-height:48px;flex:1}
+.btn.forgot{border-color:#C98F88;color:#8E3B33}
+.score{text-align:center;margin:4px 0 16px}
+.score b{font-size:3.4rem;color:var(--deep)}
+.score span{color:var(--ink-2);margin-left:4px}
 .inbox-add{background:var(--sheet);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:14px}
 .inbox-item{padding:12px 16px;border-bottom:1px solid var(--line)}
 .inbox-item:last-child{border-bottom:none}
@@ -494,6 +533,179 @@ function QuickAdd({ entries, onAdd }) {
 }
 
 /* ── 主畫面 ── */
+/* ── 練習：單字卡、選擇題、聽寫 + 間隔複習 ── */
+const INTERVALS = [1, 2, 4, 7, 15, 30, 60]; // 答對後隔幾天再出現
+const dayStr = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const addDays = n => { const d = new Date(); d.setDate(d.getDate() + n); return dayStr(d); };
+const shuffle = arr => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const isDue = e => e.srsDue && e.srsDue <= dayStr();
+const gradeEntry = (e, ok) => {
+  const level = ok ? Math.min((e.srsLevel ?? -1) + 1, INTERVALS.length - 1) : 0;
+  return { id: e.id, srsLevel: level, srsDue: addDays(ok ? INTERVALS[level] : 1) };
+};
+const normKo = s => (s || '').replace(/[\s.,!?~·…'"“”]/g, '');
+const words = entries => entries.filter(e => e.type === 'word' && e.korean && e.meaning);
+
+const MODES = [
+  { key: 'card', icon: 'ph-cards', name: '單字卡', desc: '翻卡片，自己判斷記不記得' },
+  { key: 'choice', icon: 'ph-squares-four', name: '選擇題', desc: '看韓文，選出正確的意思' },
+  { key: 'dictation', icon: 'ph-ear', name: '聽寫', desc: '聽 Polly 唸，打出韓文' },
+];
+const SCOPES = [['review', '今日複習'], ['mine', '我撿的'], ['nikl-a', '基礎詞彙'], ['all', '全部']];
+
+function buildQueue(entries, scope, count) {
+  const all = words(entries);
+  if (scope === 'review') return shuffle(all.filter(isDue)).slice(0, count);
+  const pool = all.filter(e => scope === 'all' || (scope === 'mine' ? !e.deck : e.deck === scope));
+  const due = shuffle(pool.filter(isDue));
+  // 沒練過的：基礎詞彙照常用程度排，從最常用的開始
+  const fresh = pool.filter(e => !e.srsDue);
+  const freshSorted = scope === 'nikl-a' ? fresh.sort((a, b) => (a.order || 0) - (b.order || 0)) : shuffle(fresh);
+  const rest = shuffle(pool.filter(e => e.srsDue && !isDue(e)));
+  return [...due, ...freshSorted, ...rest].slice(0, count);
+}
+
+function Practice({ entries }) {
+  const [stage, setStage] = useState('home');
+  const [mode, setMode] = useState('card');
+  const [scope, setScope] = useState('review');
+  const [count, setCount] = useState(20);
+  const [queue, setQueue] = useState([]);
+  const [idx, setIdx] = useState(0);
+  const [results, setResults] = useState([]);
+  const [flipped, setFlipped] = useState(false);
+  const [picked, setPicked] = useState(null);
+  const [typed, setTyped] = useState('');
+  const [checked, setChecked] = useState(null);
+  const [hint, setHint] = useState(false);
+
+  const all = words(entries);
+  const dueCount = all.filter(isDue).length;
+  const cur = queue[idx];
+
+  const options = useMemo(() => {
+    if (!cur || mode !== 'choice') return [];
+    const others = shuffle(all.filter(e => e.id !== cur.id && e.meaning !== cur.meaning));
+    const picks = [];
+    for (const e of others) { if (!picks.some(p => p.meaning === e.meaning)) picks.push(e); if (picks.length === 3) break; }
+    return shuffle([cur, ...picks]);
+  }, [cur?.id, mode]);
+
+  useEffect(() => { if (stage === 'run' && mode === 'dictation' && cur) speak(cur.korean); }, [stage, idx, mode]);
+
+  const start = (q = buildQueue(entries, scope, count)) => {
+    if (!q.length) return toast(scope === 'review' ? '今天沒有要複習的單字' : '這個範圍還沒有單字');
+    setQueue(q); setIdx(0); setResults([]); resetCard(); setStage('run');
+  };
+  const resetCard = () => { setFlipped(false); setPicked(null); setTyped(''); setChecked(null); setHint(false); };
+  const answer = ok => {
+    store.save('entries', gradeEntry(cur, ok));
+    const next = [...results, { entry: cur, ok }];
+    setResults(next);
+    if (idx + 1 >= queue.length) setStage('done');
+    else { setIdx(idx + 1); resetCard(); }
+  };
+  const pick = opt => {
+    if (picked) return;
+    setPicked(opt.id);
+    setTimeout(() => answer(opt.id === cur.id), opt.id === cur.id ? 700 : 1500);
+  };
+  const check = () => {
+    if (!typed.trim()) return;
+    setChecked(normKo(typed) === normKo(cur.korean));
+  };
+
+  if (stage === 'home') return html`<div>
+    <div class="practice-due">
+      <${Polly} mood=${dueCount ? 'talk' : 'happy'} size=${72} />
+      <div>${dueCount ? html`<b>今天有 ${dueCount} 個單字要複習</b><small>答對的會隔越來越久再出現</small>`
+        : html`<b>今天的複習都完成了</b><small>可以挑個範圍練新單字</small>`}</div>
+    </div>
+    <div class="field"><span>範圍</span>
+      <div class="seg">${SCOPES.map(([k, label]) => html`<button key=${k} class=${scope === k ? 'on' : ''} onClick=${() => setScope(k)}>${label}</button>`)}</div></div>
+    <div class="field"><span>題數</span>
+      <div class="seg">${[10, 20, 30].map(n => html`<button key=${n} class=${count === n ? 'on' : ''} onClick=${() => setCount(n)}>${n} 題</button>`)}</div></div>
+    <div class="list">${MODES.map(m => html`<button class="row mode-row" key=${m.key} onClick=${() => { setMode(m.key); start(); }}>
+      <i class=${'ph ' + m.icon}></i><div><div class="mode-name">${m.name}</div><div class="mode-desc">${m.desc}</div></div>
+      <i class="ph ph-caret-right"></i></button>`)}</div>
+  </div>`;
+
+  if (stage === 'done') {
+    const right = results.filter(r => r.ok).length;
+    const wrong = results.filter(r => !r.ok).map(r => r.entry);
+    const pct = Math.round(right / results.length * 100);
+    return html`<div>
+      <${PollySays} mood=${pct >= 80 ? 'happy' : 'normal'}>${pct >= 80 ? '太厲害了！' : pct >= 50 ? '不錯喔，再接再厲' : '沒關係，Polly 陪你再練一次'}
+        <small>${right} / ${results.length} 題答對</small><//>
+      <div class="score"><b>${pct}</b><span>分</span></div>
+      ${wrong.length > 0 && html`<div class="list">${wrong.map(e => html`<div class="row" key=${e.id}>
+        <div class="row-head"><span class="row-ko">${e.korean}</span>${e.hanja && html`<span class="hanja">${e.hanja}</span>`}
+          <button class="icon-btn" style=${{ marginLeft: 'auto' }} aria-label="朗讀" onClick=${() => speak(e.korean)}><i class="ph ph-speaker-simple-high"></i></button></div>
+        <div class="row-zh">${e.meaning}</div></div>`)}</div>`}
+      <div class="done-actions">
+        ${wrong.length > 0 && html`<button class="btn primary" onClick=${() => start(shuffle(wrong))}><i class="ph ph-arrow-counter-clockwise"></i>再練一次答錯的 ${wrong.length} 題</button>`}
+        <button class="btn" onClick=${() => setStage('home')}>回練習首頁</button>
+      </div>
+    </div>`;
+  }
+
+  return html`<div>
+    <div class="quiz-top">
+      <button class="icon-btn" aria-label="結束練習" onClick=${() => results.length ? setStage('done') : setStage('home')}><i class="ph ph-x"></i></button>
+      <div class="progress"><div style=${{ width: `${idx / queue.length * 100}%` }}></div></div>
+      <span class="progress-num">${idx + 1}/${queue.length}</span>
+    </div>
+
+    ${mode === 'card' && html`<div>
+      <button class="quiz-card" onClick=${() => setFlipped(f => !f)}>
+        <div class="quiz-ko">${cur.korean}</div>
+        ${flipped ? html`<div class="quiz-back">
+            ${cur.hanja && html`<div class="hanja">${cur.hanja}</div>`}
+            <div class="quiz-zh">${cur.meaning}</div>
+            ${cur.pos && html`<div class="mode-desc">${cur.pos}</div>`}
+          </div>`
+          : html`<div class="mode-desc">點一下看意思</div>`}
+      </button>
+      <div class="quiz-tools"><button class="btn" onClick=${() => speak(cur.korean)}><i class="ph ph-speaker-high"></i>朗讀</button></div>
+      ${flipped && html`<div class="done-actions row2">
+        <button class="btn forgot" onClick=${() => answer(false)}><i class="ph ph-x-circle"></i>忘了</button>
+        <button class="btn primary" onClick=${() => answer(true)}><i class="ph ph-check-circle"></i>記得</button>
+      </div>`}
+    </div>`}
+
+    ${mode === 'choice' && html`<div>
+      <div class="quiz-card static">
+        <div class="quiz-ko">${cur.korean}</div>
+        <button class="btn" onClick=${() => speak(cur.korean)}><i class="ph ph-speaker-high"></i>朗讀</button>
+      </div>
+      <div class="options">${options.map(o => {
+        const state = !picked ? '' : o.id === cur.id ? ' right' : o.id === picked ? ' wrong' : ' dim';
+        return html`<button key=${o.id} class=${'opt' + state} onClick=${() => pick(o)}>${o.meaning}</button>`;
+      })}</div>
+    </div>`}
+
+    ${mode === 'dictation' && html`<div>
+      <div class="quiz-card static">
+        <button class="listen" aria-label="再聽一次" onClick=${() => speak(cur.korean)}><i class="ph ph-speaker-high"></i></button>
+        <div class="mode-desc">${hint ? `提示：${cur.meaning}` : html`<button class="link-btn" onClick=${() => setHint(true)}>看中文提示</button>`}</div>
+      </div>
+      <div class="dict-input">
+        <input class="ko" lang="ko" value=${typed} disabled=${checked !== null} placeholder="用韓文鍵盤輸入"
+          onInput=${e => setTyped(e.target.value)} onKeyDown=${e => e.key === 'Enter' && !e.isComposing && check()} />
+      </div>
+      ${checked === null
+        ? html`<div class="done-actions row2">
+            <button class="btn forgot" onClick=${() => setChecked(false)}>不會</button>
+            <button class="btn primary" onClick=${check}>對答案</button></div>`
+        : html`<div class=${'dict-result ' + (checked ? 'ok' : 'ng')}>
+            <b>${checked ? '答對了！' : '正確答案'}</b>
+            <div class="quiz-ko small">${cur.korean}</div><div>${cur.meaning}</div>
+          </div>
+          <div class="done-actions"><button class="btn primary" onClick=${() => answer(checked)}>下一題</button></div>`}
+    </div>`}
+  </div>`;
+}
+
 function readShared() {
   const p = new URLSearchParams(location.search);
   const title = (p.get('title') || '').trim();
@@ -540,6 +752,7 @@ function App() {
   const isBase = tab === 'word' && deck !== 'mine';
   const ofTab = entries.filter(e => e.type === tab && (tab !== 'word' || (isBase ? e.deck === deck : !e.deck)));
   const baseCount = entries.filter(e => e.deck === 'nikl-a').length;
+  const dueCount = words(entries).filter(isDue).length;
   const sources = uniq(ofTab.map(e => e.source?.title));
   const tags = uniq(ofTab.flatMap(e => e.tags || []));
   const shown = useMemo(() => ofTab
@@ -579,7 +792,7 @@ function App() {
       ${!CLOUD && html`<span class="mode">本機模式</span>`}
     </header>
 
-    ${tab === 'inbox' ? html`<${Inbox} inbox=${inbox} entries=${entries} shared=${shared?.kind === 'inbox' ? shared : null} />` : html`
+    ${tab === 'practice' ? html`<${Practice} entries=${entries} />` : tab === 'inbox' ? html`<${Inbox} inbox=${inbox} entries=${entries} shared=${shared?.kind === 'inbox' ? shared : null} />` : html`
       ${tab === 'word' && html`<div class="seg deck-seg">
         <button class=${deck === 'mine' ? 'on' : ''} onClick=${() => setDeck('mine')}>我撿的</button>
         <button class=${deck === 'nikl-a' ? 'on' : ''} onClick=${() => setDeck('nikl-a')}>基礎詞彙${baseCount ? ` ${baseCount}` : ''}</button>
@@ -614,10 +827,11 @@ function App() {
     `}
 
     <nav class="nav"><div class="nav-in">
-      ${[['word', 'ph-text-aa', '單字'], ['pattern', 'ph-puzzle-piece', '句型'], ['inbox', 'ph-tray', '收件匣']].map(([k, icon, label]) => html`
+      ${[['word', 'ph-text-aa', '單字'], ['pattern', 'ph-puzzle-piece', '句型'], ['practice', 'ph-cards', '練習'], ['inbox', 'ph-tray', '收件匣']].map(([k, icon, label]) => html`
         <button key=${k} class=${tab === k ? 'on' : ''} onClick=${() => setTab(k)}>
           <i class=${'ph ' + icon}></i>${label}
           ${k === 'inbox' && inbox.length > 0 && html`<span class="badge">${inbox.length}</span>`}
+          ${k === 'practice' && dueCount > 0 && html`<span class="badge">${dueCount}</span>`}
         </button>`)}
     </div></nav>
 
