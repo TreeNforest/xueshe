@@ -9,7 +9,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Zen+Old+Mincho:wght@400;700&family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
 <style>
 :root{
@@ -18,6 +18,8 @@
   /* CreamFont 若已在你的其他專案用 @font-face 載入，這裡會優先使用 */
   --zh:'CreamFont','LXGW WenKai TC','PingFang TC','Noto Sans TC',sans-serif;
   --ko:'Gowun Batang','Nanum Myeongjo','Apple SD Gothic Neo',serif;
+  --ja:'Zen Old Mincho','Hiragino Mincho ProN','Noto Serif JP',serif;
+  --word:var(--ko); --scarf:#8A6577;
 }
 *{box-sizing:border-box}
 html,body{margin:0;overflow-x:hidden;background:var(--paper);color:var(--ink);font-family:var(--zh);-webkit-tap-highlight-color:transparent}
@@ -25,7 +27,7 @@ body{padding-top:env(safe-area-inset-top,0px)}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--deep);outline-offset:2px}
-.ko{font-family:var(--ko)}
+.ko{font-family:var(--word)}
 .wrap{max-width:640px;margin:0 auto;padding:20px 16px calc(100px + env(safe-area-inset-bottom,0px))}
 
 .top{display:flex;align-items:baseline;gap:10px;margin:4px 0 18px}
@@ -50,7 +52,7 @@ button{cursor:pointer}
 .row:last-child{border-bottom:none}
 .row:hover{background:#F1F5F1}
 .row-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.row-ko{font-family:var(--ko);font-size:1.4rem;font-weight:700}
+.row-ko{font-family:var(--word);font-size:1.4rem;font-weight:700}
 .hanja{color:var(--plum);font-size:.95rem}
 .row-zh{margin-top:2px}
 .meta{display:flex;gap:10px;align-items:center;margin-top:6px;font-size:.8rem;color:var(--ink-2);flex-wrap:wrap}
@@ -92,18 +94,18 @@ button{cursor:pointer}
 .field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff;outline:none}
 .field textarea{min-height:76px;resize:vertical;line-height:1.6}
 .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--celadon)}
-.field input.big{font-family:var(--ko);font-size:1.3rem}
+.field input.big{font-family:var(--word);font-size:1.3rem}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .res-edit{display:flex;flex-direction:column;gap:6px;padding:10px;border:1px dashed var(--line);border-radius:12px;margin-bottom:8px}
 .res-edit div{display:flex;gap:6px}
 
 .hero{padding:6px 0 14px}
-.hero-ko{font-family:var(--ko);font-size:2.6rem;font-weight:700;line-height:1.25;word-break:keep-all}
+.hero-ko{font-family:var(--word);font-size:2.6rem;font-weight:700;line-height:1.25;word-break:keep-all}
 .hero-tools{display:flex;gap:6px;margin-top:8px}
 .jamo{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .jamo-syl{border:1px solid var(--line);border-radius:10px;padding:6px 10px;text-align:center;background:#fff}
-.jamo-syl b{font-family:var(--ko);font-size:1.3rem;display:block}
-.jamo-syl span{font-family:var(--ko);color:var(--celadon);letter-spacing:.2em}
+.jamo-syl b{font-family:var(--word);font-size:1.3rem;display:block}
+.jamo-syl span{font-family:var(--word);color:var(--celadon);letter-spacing:.2em}
 .sec{border-top:1px solid var(--line);padding:12px 0}
 .sec h3{margin:0 0 6px;font-size:.85rem;color:var(--ink-2);font-weight:400}
 .sec p{margin:0;line-height:1.7;white-space:pre-wrap}
@@ -138,7 +140,7 @@ button{cursor:pointer}
 .progress-num{color:var(--ink-2);font-size:.85rem;min-width:3.2em;text-align:right}
 .quiz-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;min-height:260px;background:var(--sheet);border:1px solid var(--line);border-radius:22px;padding:24px 16px;text-align:center}
 .quiz-card.static{min-height:200px}
-.quiz-ko{font-family:var(--ko);font-size:2.6rem;font-weight:700;line-height:1.25;word-break:keep-all}
+.quiz-ko{font-family:var(--word);font-size:2.6rem;font-weight:700;line-height:1.25;word-break:keep-all}
 .quiz-ko.small{font-size:1.6rem}
 .quiz-zh{font-size:1.3rem}
 .quiz-back{display:flex;flex-direction:column;gap:4px}
@@ -163,6 +165,30 @@ button{cursor:pointer}
 .score{text-align:center;margin:4px 0 16px}
 .score b{font-size:3.4rem;color:var(--deep)}
 .score span{color:var(--ink-2);margin-left:4px}
+.roma{color:var(--ink-2);font-size:.85rem;letter-spacing:.02em}
+.roma.big{font-size:1rem}
+.row-head .roma{font-size:.8rem}
+.ex-line{display:flex;gap:6px;align-items:flex-start;text-align:left;background:var(--paper);border-radius:14px;padding:10px 12px 10px 6px;margin-top:10px;width:100%}
+.ex-line .ko{font-size:1.05rem}
+.ex-zh{color:var(--ink-2);font-size:.9rem}
+.update-banner{display:flex;align-items:center;gap:10px;background:var(--cel-soft);color:var(--deep);border-radius:14px;padding:10px 14px;margin-bottom:12px}
+.update-banner span{flex:1;font-size:.9rem}
+.update-banner .btn{border-color:var(--deep);color:var(--deep);padding:6px 12px}
+.lang-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--sheet);border-radius:999px;padding:4px 12px 4px 8px;color:var(--ink);font-size:.95rem}
+.scarf-dot{width:14px;height:14px;border-radius:50%;background:var(--scarf);flex:none}
+.lang-row{display:flex;align-items:center;gap:12px}
+.lang-row .scarf-dot{width:18px;height:18px}
+.lang-row > span:nth-child(2){flex:1;font-size:1.05rem}
+.lang-row small{color:var(--ink-2)}
+.lang-row.on{background:var(--cel-soft)}
+.lang-add{display:flex;flex-wrap:wrap;gap:8px}
+.lang-add .chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;font-size:.95rem}
+.twin{font-size:.72rem;padding:1px 7px;border-radius:6px;background:var(--plum-soft);color:var(--plum)}
+.twin.mine{background:var(--cel-soft);color:var(--deep)}
+.quick-hint{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--plum);padding:0 4px}
+.form-hint{display:flex;align-items:center;gap:8px;background:var(--plum-soft);color:var(--plum);border-radius:12px;padding:8px 12px;margin:-4px 0 13px;font-size:.88rem}
+.form-hint span{flex:1}
+.form-hint .btn{padding:4px 10px;font-size:.82rem;border-color:var(--plum);color:var(--plum)}
 .inbox-add{background:var(--sheet);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:14px}
 .inbox-item{padding:12px 16px;border-bottom:1px solid var(--line)}
 .inbox-item:last-child{border-bottom:none}
@@ -241,12 +267,159 @@ const store = (() => {
       }
       writeLocal(c, [...list.map(item => ({ ...item, id: crypto.randomUUID(), createdAt: now, updatedAt: now })), ...readLocal(c)]);
     },
+    async updateMany(c, list) {
+      const now = Date.now();
+      if (fb) {
+        const { f, db } = fb;
+        for (let i = 0; i < list.length; i += 400) {
+          const batch = f.writeBatch(db);
+          list.slice(i, i + 400).forEach(({ id, ...data }) => batch.set(f.doc(db, COL_PREFIX + c, id), { ...data, updatedAt: now }, { merge: true }));
+          await batch.commit();
+        }
+        return;
+      }
+      const map = new Map(list.map(({ id, ...data }) => [id, data]));
+      writeLocal(c, readLocal(c).map(x => map.has(x.id) ? { ...x, ...map.get(x.id), updatedAt: now } : x));
+    },
     async remove(c, id) {
       if (fb) return fb.f.deleteDoc(fb.f.doc(fb.db, COL_PREFIX + c, id));
       writeLocal(c, readLocal(c).filter(x => x.id !== id));
     },
   };
 })();
+
+/* ── 羅馬拼音（依韓國「國語羅馬字表記法」，含常見音變，僅供發音參考） ── */
+const RR_CHO = ['g', 'kk', 'n', 'd', 'tt', 'r', 'm', 'b', 'pp', 's', 'ss', '', 'j', 'jj', 'ch', 'k', 't', 'p', 'h'];
+const RR_JUNG = ['a', 'ae', 'ya', 'yae', 'eo', 'e', 'yeo', 'ye', 'o', 'wa', 'wae', 'oe', 'yo', 'u', 'wo', 'we', 'wi', 'yu', 'eu', 'ui', 'i'];
+// 收尾音：[代表音, 連音時移到下一字的初聲(索引), 留下的收尾(索引)]
+const JONG_INFO = [
+  null, ['k', 0, 0], ['k', 1, 0], ['k', 9, 1], ['n', 2, 0], ['n', 12, 4], ['n', 18, 4], ['t', 3, 0],
+  ['l', 5, 0], ['k', 0, 8], ['m', 6, 8], ['p', 7, 8], ['l', 9, 8], ['l', 16, 8], ['p', 17, 8], ['l', 18, 8],
+  ['m', 6, 0], ['p', 7, 0], ['p', 9, 17], ['t', 9, 0], ['t', 10, 0], ['ng', -1, 0], ['t', 12, 0], ['t', 14, 0],
+  ['k', 15, 0], ['t', 16, 0], ['p', 17, 0], ['t', 18, 0],
+];
+const HAS_H = new Set([6, 15, 27]); // ㄶ ㅀ ㅎ
+const ASPIRATE = { 0: 15, 3: 16, 12: 14, 7: 17 }; // ㄱ→ㅋ ㄷ→ㅌ ㅈ→ㅊ ㅂ→ㅍ
+function romanizeWord(word) {
+  const syl = [...word].map(ch => {
+    const n = ch.charCodeAt(0) - 0xAC00;
+    return n >= 0 && n <= 11171 ? { cho: Math.floor(n / 588), jung: Math.floor((n % 588) / 28), jong: n % 28 } : { raw: ch };
+  });
+  for (let i = 0; i < syl.length - 1; i++) {
+    const a = syl[i], b = syl[i + 1];
+    if (a.raw || b.raw || !a.jong) continue;
+    const info = JONG_INFO[a.jong];
+    if (b.cho === 11) { // 連音：下一字以ㅇ開頭
+      if (a.jong === 21) continue;
+      if (a.jong === 27) { a.jong = 0; continue; } // ㅎ 不發音
+      let moved = info[1];
+      if (moved === 18) { a.jong = info[2]; continue; } // ㄶ ㅀ 的 ㅎ 脫落
+      if ((a.jong === 7 || a.jong === 25) && b.jung === 20) moved = a.jong === 7 ? 12 : 14; // 口蓋音化：굳이 같이
+      b.cho = moved; a.jong = info[2];
+      continue;
+    }
+    if (HAS_H.has(a.jong) && ASPIRATE[b.cho] !== undefined) { b.cho = ASPIRATE[b.cho]; a.jong = a.jong === 27 ? 0 : a.jong === 6 ? 4 : 8; continue; }
+    if (b.cho === 18 && ['k', 't', 'p'].includes(info[0])) { b.cho = { k: 15, t: 16, p: 17 }[info[0]]; a.jong = info[2] || 0; if (info[0] === 't') a.jong = 0; continue; }
+    const fin = JONG_INFO[a.jong][0];
+    if (b.cho === 5) { // 下一字是ㄹ
+      if (fin === 'n' || fin === 'l') { a.fin = 'l'; b.cho = 5; b.l = true; continue; }
+      b.cho = 2; // ㄹ→ㄴ
+      if (fin === 'k') a.fin = 'ng'; else if (fin === 'p') a.fin = 'm';
+      continue;
+    }
+    if (b.cho === 2 && fin === 'l') { a.fin = 'l'; b.cho = 5; b.l = true; continue; } // ㄹ+ㄴ→ㄹㄹ
+    if (b.cho === 2 || b.cho === 6) { // 鼻音化
+      if (fin === 'k') a.fin = 'ng'; else if (fin === 't') a.fin = 'n'; else if (fin === 'p') a.fin = 'm';
+    }
+  }
+  return syl.map(s => {
+    if (s.raw) return s.raw;
+    const cho = s.l ? 'l' : RR_CHO[s.cho];
+    const fin = s.fin ?? (s.jong ? JONG_INFO[s.jong][0] : '');
+    return cho + RR_JUNG[s.jung] + fin;
+  }).join('');
+}
+const romanize = text => (text || '').split(/(\s+)/).map(w => /\s/.test(w) ? w : romanizeWord(w)).join('');
+/* ── 語言設定：每種語言一條圍巾 ── */
+const KO_POS = ['名詞', '動詞', '形容詞', '副詞', '代名詞', '冠形詞', '依存名詞', '補助用言', '數詞', '助詞', '連接詞', '感嘆詞', '專有名詞', '其他'];
+const BASIC_POS = ['名詞', '動詞', '形容詞', '副詞', '代名詞', '介系詞', '連接詞', '感嘆詞', '其他'];
+const LANGS = {
+  ko: { name: '韓文', tts: 'ko-KR', scarf: '#8A6577', font: 'var(--ko)', nonLatin: true,
+    extra: { key: 'hanja', label: '漢字', hint: '漢字詞才填', ph: '圖書館' },
+    pos: KO_POS, levels: { 格式體: 'formal', 敬語: 'polite', 半語: 'casual' }, base: 'nikl-a',
+    ph: { word: '설레다', meaning: '心動、悸動', pattern: '-(으)ㄹ 것 같다', patternMeaning: '好像會…、應該會…',
+      formula: '動詞／形容詞語幹 + (으)ㄹ 것 같다；有收尾音用 을', conj: '설레요\n설렜어요\n설레는', example: '너무 설레요｜好心動', quick: '설레다 / 心動 / 第3集' } },
+  ja: { name: '日文', tts: 'ja-JP', scarf: '#3E5C86', font: 'var(--ja)', nonLatin: true,
+    extra: { key: 'reading', label: '讀音（假名）', hint: '有漢字時填', ph: 'ときめく' },
+    pos: ['名詞', '動詞', 'い形容詞', 'な形容詞', '副詞', '助詞', '助動詞', '接續詞', '感嘆詞', '其他'],
+    levels: { 敬語: 'formal', 丁寧語: 'polite', 常體: 'casual' },
+    ph: { word: 'ときめく', meaning: '心動、悸動', pattern: '〜てしまう', patternMeaning: '…掉了、不小心…',
+      formula: '動詞て形 + しまう；口語常說 〜ちゃう', conj: 'ときめいた\nときめかない\nときめいて', example: '胸がときめく｜心怦怦跳', quick: 'ときめく / 心動 / 第3集' } },
+  id: { name: '印尼文', tts: 'id-ID', scarf: '#B5584F', font: 'var(--zh)',
+    extra: { key: 'root', label: '詞根', hint: '有前後綴時填', ph: 'makan' },
+    pos: BASIC_POS, levels: { 正式: 'formal', 一般: 'polite', 口語: 'casual' },
+    ph: { word: 'makanan', meaning: '食物', pattern: 'sedang + 動詞', patternMeaning: '正在…',
+      formula: 'sedang 放在動詞前面，表示動作正在進行', conj: 'makan\nmemakan\ndimakan', example: 'Saya suka makanan Indonesia｜我喜歡印尼菜', quick: 'makanan / 食物 / 第3集' } },
+  en: { name: '英文', tts: 'en-US', scarf: '#C9903F', font: 'var(--zh)',
+    extra: { key: 'ipa', label: '音標', hint: '選填', ph: '/ˈæp.əl/' },
+    pos: BASIC_POS, levels: { 正式: 'formal', 一般: 'polite', 口語: 'casual' },
+    ph: { word: 'butterflies', meaning: '緊張、心裡小鹿亂撞', pattern: 'be about to + V', patternMeaning: '正要…',
+      formula: 'be 動詞 + about to + 原形動詞', conj: 'went\ngone\ngoing', example: 'I have butterflies in my stomach｜我好緊張', quick: 'butterflies / 緊張 / 第3集' } },
+  th: { name: '泰文', tts: 'th-TH', scarf: '#5E7FA8', font: 'var(--zh)', nonLatin: true,
+    extra: { key: 'reading', label: '拼音', hint: '自己的標音方式', ph: 'sà-wàt-dee' },
+    pos: BASIC_POS, levels: { 正式: 'formal', 一般: 'polite', 口語: 'casual' },
+    ph: { word: 'สวัสดี', meaning: '你好', pattern: 'กำลัง + 動詞', patternMeaning: '正在…', formula: '', conj: '', example: 'สวัสดีครับ｜你好（男生說）', quick: 'สวัสดี / 你好 / 第3集' } },
+  vi: { name: '越南文', tts: 'vi-VN', scarf: '#C77B30', font: 'var(--zh)',
+    extra: { key: 'hanviet', label: '漢越詞', hint: '漢字來源詞才填', ph: '感恩' },
+    pos: BASIC_POS, levels: { 正式: 'formal', 一般: 'polite', 口語: 'casual' },
+    ph: { word: 'cảm ơn', meaning: '謝謝', pattern: 'đang + 動詞', patternMeaning: '正在…', formula: '', conj: '', example: 'Cảm ơn bạn｜謝謝你', quick: 'cảm ơn / 謝謝 / 第3集' } },
+  fr: { name: '法文', tts: 'fr-FR', scarf: '#4A6FA5', font: 'var(--zh)', extra: { key: 'gender', label: '陰陽性', hint: '名詞才填', ph: 'f.' },
+    pos: BASIC_POS, levels: { 正式: 'formal', 一般: 'polite', 口語: 'casual' },
+    ph: { word: 'merci', meaning: '謝謝', pattern: 'être en train de + V', patternMeaning: '正在…', formula: '', conj: '', example: 'Merci beaucoup｜非常感謝', quick: 'merci / 謝謝 / 第3集' } },
+  es: { name: '西班牙文', tts: 'es-ES', scarf: '#C2553A', font: 'var(--zh)', extra: { key: 'gender', label: '陰陽性', hint: '名詞才填', ph: 'f.' },
+    pos: BASIC_POS, levels: { 正式: 'formal', 一般: 'polite', 口語: 'casual' },
+    ph: { word: 'gracias', meaning: '謝謝', pattern: 'estar + gerundio', patternMeaning: '正在…', formula: '', conj: '', example: 'Muchas gracias｜非常感謝', quick: 'gracias / 謝謝 / 第3集' } },
+};
+const LANG_ORDER = Object.keys(LANGS);
+let LANG_CODE = 'ko';
+let LANG = LANGS.ko;
+const langOf = e => e.lang || 'ko'; // 舊資料沒有 lang，一律當韓文
+function applyLang(code) {
+  LANG_CODE = LANGS[code] ? code : 'ko';
+  LANG = LANGS[LANG_CODE];
+  const r = document.documentElement.style;
+  r.setProperty('--scarf', LANG.scarf);
+  r.setProperty('--word', LANG.font);
+}
+const loadPref = (k, d) => { try { return JSON.parse(localStorage.getItem('polly:' + k)) ?? d; } catch { return d; } };
+const savePref = (k, v) => { try { localStorage.setItem('polly:' + k, JSON.stringify(v)); } catch {} };
+const detectLang = text => /[\uAC00-\uD7A3]/.test(text) ? 'ko' : /[\u3040-\u30FF]/.test(text) ? 'ja' : /[\u0E00-\u0E7F]/.test(text) ? 'th' : null;
+
+/* ── 日文假名轉羅馬字（平文式，僅供參考） ── */
+const KANA = 'あ a い i う u え e お o か ka き ki く ku け ke こ ko が ga ぎ gi ぐ gu げ ge ご go さ sa し shi す su せ se そ so ざ za じ ji ず zu ぜ ze ぞ zo た ta ち chi つ tsu て te と to だ da ぢ ji づ zu で de ど do な na に ni ぬ nu ね ne の no は ha ひ hi ふ fu へ he ほ ho ば ba び bi ぶ bu べ be ぼ bo ぱ pa ぴ pi ぷ pu ぺ pe ぽ po ま ma み mi む mu め me も mo や ya ゆ yu よ yo ら ra り ri る ru れ re ろ ro わ wa を o ん n ゔ vu ぁ a ぃ i ぅ u ぇ e ぉ o'
+  .split(' ').reduce((m, v, i, a) => (i % 2 ? m : (m[v] = a[i + 1], m)), {});
+const toHira = s => s.replace(/[\u30A1-\u30F6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
+function kanaToRomaji(text) {
+  const s = toHira(text || '');
+  if (!/^[\u3040-\u309Fー\s、。！？]*$/.test(s) || !s.trim()) return '';
+  let out = '', geminate = false;
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i], next = s[i + 1];
+    if (c === 'っ') { geminate = true; continue; }
+    if (c === 'ー') { out += out.slice(-1); continue; }
+    if (!KANA[c]) { out += c === '、' ? ', ' : c === '。' ? '. ' : c; continue; }
+    let r = KANA[c];
+    if ('ゃゅょ'.includes(next)) { const v = { ゃ: 'a', ゅ: 'u', ょ: 'o' }[next]; r = /^(sh|ch|j)i$/.test(r) ? r.slice(0, -1) + v : r.slice(0, -1) + 'y' + v; i++; }
+    else if ('ぁぃぅぇぉ'.includes(next) && next) { const v = KANA[next]; r = /u$/.test(r) && r !== 'tsu' ? r.slice(0, -1) + v : /^(te|de)$/.test(r) ? r[0] + v : /^(shi|chi|ji)$/.test(r) ? r.slice(0, -1) + v : r.slice(0, -1) + v; i++; }
+    if (geminate) { r = (r.startsWith('ch') ? 't' : r[0]) + r; geminate = false; }
+    out += r;
+  }
+  return out.replace(/\s+/g, ' ').trim();
+}
+const romaText = text => LANG_CODE === 'ko' ? romanize(text) : LANG_CODE === 'ja' ? kanaToRomaji(text) : '';
+const romaOf = e => e.romanization || (e.type !== 'word' ? '' : LANG_CODE === 'ja' ? kanaToRomaji(e.reading || e.korean) : romaText(e.korean));
+const extraOf = e => e[LANG.extra.key] || '';
+const wordKey = s => (s || '').trim().toLowerCase();
 
 /* ── 韓文工具 ── */
 const CHO = [...'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'];
@@ -277,25 +450,24 @@ async function speak(text) {
   if (!('speechSynthesis' in window)) return toast('這個環境不支援朗讀，請改用 Chrome 開啟');
   const voices = await loadVoices();
   if (!voices.length) return toast('這個環境沒有可用的語音。App 內的預覽可能無法朗讀，請改用 Chrome 開啟');
-  const ko = voices.find(v => v.lang.replace('_', '-').toLowerCase().startsWith('ko'));
-  if (!ko && !koHintShown) { koHintShown = true; toast('找不到韓文語音，可到手機設定的「文字轉語音」安裝韓文語音資料'); }
+  const prefix = LANG.tts.slice(0, 2).toLowerCase();
+  const ko = voices.find(v => v.lang.replace('_', '-').toLowerCase().startsWith(prefix));
+  if (!ko && koHintShown !== LANG_CODE) { koHintShown = LANG_CODE; toast(`找不到${LANG.name}語音，可到手機設定的「文字轉語音」安裝${LANG.name}語音資料`); }
   speechSynthesis.cancel();
   setTimeout(() => {
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'ko-KR'; u.rate = 0.9;
+    u.lang = LANG.tts; u.rate = 0.9;
     if (ko) u.voice = ko;
     u.onerror = e => e.error !== 'interrupted' && e.error !== 'canceled' && toast('朗讀失敗：' + e.error);
     speechSynthesis.speak(u);
   }, 60);
 }
 
-const LEVELS = { 格式體: 'formal', 敬語: 'polite', 半語: 'casual' };
-const POS = ['名詞', '動詞', '形容詞', '副詞', '代名詞', '冠形詞', '依存名詞', '補助用言', '數詞', '助詞', '連接詞', '感嘆詞', '專有名詞', '其他'];
-const KINDS = { drama: '韓劇', song: '歌曲', variety: '綜藝', other: '其他' };
+const KINDS = { drama: '戲劇', song: '歌曲', variety: '綜藝', other: '其他' };
 const KIND_ICON = { drama: 'ph-television-simple', song: 'ph-music-notes', variety: 'ph-microphone-stage', other: 'ph-bookmark-simple' };
 
-const emptyEntry = type => ({
-  type, korean: '', romanization: '', meaning: '', hanja: '', pos: '', level: '',
+const emptyEntry = (type, lang = LANG_CODE) => ({
+  type, lang, korean: '', romanization: '', meaning: '', hanja: '', pos: '', level: '',
   formula: '', conjugations: '', examples: '', notes: '', tags: [],
   source: { kind: 'drama', title: '', detail: '' }, resources: [],
 });
@@ -342,15 +514,15 @@ function Polly({ mood = 'normal', size = 120, head = false }) {
     <ellipse cx="134" cy="106" rx="9" ry="5.5" fill="#E8B4A2" opacity="0.85"></ellipse>
     <path d=${mouth} fill="#B9813F"></path>
     <path d="M89 96 Q100 89 111 96 Q112 108 100 120 Q88 108 89 96 Z" fill="#E0A55B"></path>
-    <path d="M50 124 Q100 146 150 124 L150 136 Q100 160 50 136 Z" fill="#8A6577"></path>
-    ${!head && html`<path d="M124 142 L138 170 L122 166 Z M128 142 L118 172 L110 162 Z" fill="#8A6577"></path>`}
+    <path d="M50 124 Q100 146 150 124 L150 136 Q100 160 50 136 Z" style=${{ fill: 'var(--scarf)' }}></path>
+    ${!head && html`<path d="M124 142 L138 170 L122 166 Z M128 142 L118 172 L110 162 Z" style=${{ fill: 'var(--scarf)' }}></path>`}
   </svg>`;
 }
 const PollySays = ({ mood = 'normal', children }) =>
   html`<div class="polly-empty"><div class="bubble">${children}</div><${Polly} mood=${mood} size=${128} /></div>`;
 
 /* ── 新增／編輯 ── */
-function EntryForm({ initial, onSave, onClose, sourceTitles }) {
+function EntryForm({ initial, onSave, onClose, sourceTitles, baseByWord }) {
   const [d, setD] = useState(() => ({
     ...emptyEntry(initial.type || 'word'), ...initial,
     source: { kind: 'drama', title: '', detail: '', ...(initial.source || {}) },
@@ -361,9 +533,13 @@ function EntryForm({ initial, onSave, onClose, sourceTitles }) {
   const setSrc = (k, v) => setD(p => ({ ...p, source: { ...p.source, [k]: v } }));
   const setRes = (i, k, v) => setD(p => ({ ...p, resources: p.resources.map((r, j) => j === i ? { ...r, [k]: v } : r) }));
   const isWord = d.type === 'word';
+  const twin = isWord && !d.deck ? baseByWord?.get(wordKey(d.korean)) : null;
+  const fillFromTwin = () => setD(p => ({ ...p,
+    meaning: p.meaning || twin.meaning, examples: p.examples || twin.examples || '', pos: p.pos || twin.pos || '',
+    [LANG.extra.key]: p[LANG.extra.key] || twin[LANG.extra.key] || '' }));
 
   const submit = () => {
-    if (!d.korean.trim()) return alert('請先填寫韓文');
+    if (!d.korean.trim()) return alert(`請先填寫${isWord ? LANG.name : '句型'}`);
     const tags = uniq(tagText.split(/[,，、\s]+/).map(t => t.trim()));
     onSave({ ...d, korean: d.korean.trim(), tags, resources: d.resources.filter(r => r.url.trim()) });
   };
@@ -371,25 +547,29 @@ function EntryForm({ initial, onSave, onClose, sourceTitles }) {
   return html`<${Sheet} title=${initial.id ? '編輯' : (isWord ? '新增單字' : '新增句型')} onClose=${onClose}
       footer=${html`<button class="btn primary" onClick=${submit}><i class="ph ph-check"></i>儲存</button>`}>
     <div class="seg">${['word', 'pattern'].map(t => html`<button key=${t} class=${d.type === t ? 'on' : ''} onClick=${() => set('type', t)}>${t === 'word' ? '單字' : '句型'}</button>`)}</div>
-    <${Field} label=${isWord ? '韓文' : '句型'}>
-      <input class="big" value=${d.korean} onInput=${e => set('korean', e.target.value)} placeholder=${isWord ? '설레다' : '-(으)ㄹ 것 같다'} /><//>
-    <${Field} label="中文意思"><input value=${d.meaning} onInput=${e => set('meaning', e.target.value)} placeholder=${isWord ? '心動、悸動' : '好像會…、應該會…'} /><//>
+    <${Field} label=${isWord ? LANG.name : '句型'}>
+      <input class="big" value=${d.korean} onInput=${e => set('korean', e.target.value)} placeholder=${isWord ? LANG.ph.word : LANG.ph.pattern} /><//>
+    ${twin && html`<div class="form-hint"><i class="ph ph-books"></i><span>基礎詞彙也有這個字：${twin.meaning}</span>
+      ${(!d.meaning || !d[LANG.extra.key] || !d.examples) && html`<button class="btn" onClick=${fillFromTwin}>帶入</button>`}</div>`}
+    <${Field} label="中文意思"><input value=${d.meaning} onInput=${e => set('meaning', e.target.value)} placeholder=${isWord ? LANG.ph.meaning : LANG.ph.patternMeaning} /><//>
     ${isWord ? html`
       <div class="grid2">
-        <${Field} label="漢字" hint="漢字詞才填"><input value=${d.hanja} onInput=${e => set('hanja', e.target.value)} placeholder="圖書館" /><//>
+        <${Field} label=${LANG.extra.label} hint=${LANG.extra.hint}><input value=${d[LANG.extra.key] || ''} onInput=${e => set(LANG.extra.key, e.target.value)} placeholder=${LANG.extra.ph} /><//>
         <${Field} label="詞性"><select value=${d.pos} onChange=${e => set('pos', e.target.value)}>
-          <option value="">—</option>${POS.map(p => html`<option key=${p}>${p}</option>`)}</select><//>
+          <option value="">—</option>${LANG.pos.map(p => html`<option key=${p}>${p}</option>`)}</select><//>
       </div>
-      <${Field} label="活用" hint="一行一個"><textarea class="ko" value=${d.conjugations} onInput=${e => set('conjugations', e.target.value)} placeholder=${'설레요\n설렜어요\n설레는'}></textarea><//>
+      <${Field} label="活用" hint="一行一個"><textarea class="ko" value=${d.conjugations} onInput=${e => set('conjugations', e.target.value)} placeholder=${LANG.ph.conj}></textarea><//>
     ` : html`
-      <${Field} label="接續方式" hint="接在什麼後面、怎麼變化"><textarea value=${d.formula} onInput=${e => set('formula', e.target.value)} placeholder="動詞／形容詞語幹 + (으)ㄹ 것 같다；有收尾音用 을"></textarea><//>
+      <${Field} label="接續方式" hint="接在什麼後面、怎麼變化"><textarea value=${d.formula} onInput=${e => set('formula', e.target.value)} placeholder=${LANG.ph.formula}></textarea><//>
     `}
     <div class="grid2">
-      <${Field} label="羅馬拼音" hint="選填"><input value=${d.romanization} onInput=${e => set('romanization', e.target.value)} /><//>
+      ${(LANG_CODE === 'ko' || LANG_CODE === 'ja')
+        ? html`<${Field} label="羅馬拼音" hint="留空會自動產生"><input value=${d.romanization} onInput=${e => set('romanization', e.target.value)} placeholder=${isWord ? romaOf({ ...d, romanization: '' }) : ''} /><//>`
+        : html`<div></div>`}
       <${Field} label="語體"><select value=${d.level} onChange=${e => set('level', e.target.value)}>
-        <option value="">不限</option>${Object.keys(LEVELS).map(l => html`<option key=${l}>${l}</option>`)}</select><//>
+        <option value="">不限</option>${Object.keys(LANG.levels).map(l => html`<option key=${l}>${l}</option>`)}</select><//>
     </div>
-    <${Field} label="例句" hint="一行一句，韓文｜中文"><textarea class="ko" value=${d.examples} onInput=${e => set('examples', e.target.value)} placeholder="너무 설레요｜好心動"></textarea><//>
+    <${Field} label="例句" hint=${`一行一句，${LANG.name}｜中文`}><textarea class="ko" value=${d.examples} onInput=${e => set('examples', e.target.value)} placeholder=${LANG.ph.example}></textarea><//>
 
     <div class="field"><span>出處</span>
       <div class="grid2">
@@ -416,8 +596,7 @@ function EntryForm({ initial, onSave, onClose, sourceTitles }) {
 }
 
 /* ── 詳細頁 ── */
-function EntryDetail({ entry, onEdit, onDelete, onClose }) {
-  const [showJamo, setShowJamo] = useState(false);
+function EntryDetail({ entry, onEdit, onDelete, onClose, twins }) {
   const examples = parseExamples(entry.examples);
   const conj = lines(entry.conjugations);
   const src = entry.source || {};
@@ -426,20 +605,17 @@ function EntryDetail({ entry, onEdit, onDelete, onClose }) {
         <button class="btn primary" onClick=${onEdit}><i class="ph ph-pencil-simple"></i>編輯</button>`}>
     <div class="hero">
       <div class="hero-ko">${entry.korean}</div>
-      ${entry.hanja && html`<div class="hanja" style=${{"fontSize": "1.1rem"}}>${entry.hanja}</div>`}
-      ${entry.romanization && html`<div style=${{"color": "var(--ink-2)"}}>${entry.romanization}</div>`}
+      ${extraOf(entry) && html`<div class="hanja" style=${{"fontSize": "1.1rem"}}>${extraOf(entry)}</div>`}
+      ${romaOf(entry) && html`<div class="roma big">${romaOf(entry)}</div>`}
       <div style=${{"fontSize": "1.15rem", "marginTop": "8px"}}>${entry.meaning}</div>
       <div class="meta">
-        ${entry.level && html`<span class=${'lv ' + LEVELS[entry.level]}>${entry.level}</span>`}
+        ${entry.level && html`<span class=${'lv ' + LANG.levels[entry.level]}>${entry.level}</span>`}
         ${entry.pos && html`<span>${entry.pos}</span>`}
         ${(entry.tags || []).map(t => html`<span key=${t}>#${t}</span>`)}
       </div>
       <div class="hero-tools">
         <button class="btn" onClick=${() => speak(entry.korean)}><i class="ph ph-speaker-high"></i>朗讀</button>
-        <button class="btn" onClick=${() => setShowJamo(v => !v)}><i class="ph ph-squares-four"></i>${showJamo ? '收起拆解' : '拆字母'}</button>
       </div>
-      ${showJamo && html`<div class="jamo">${decompose(entry.korean).map((s, i) => html`
-        <div class="jamo-syl" key=${i}><b>${s.ch}</b><span>${s.parts.join(' ')}</span></div>`)}</div>`}
     </div>
 
     ${entry.formula && html`<div class="sec"><h3>接續方式</h3><p>${entry.formula}</p></div>`}
@@ -448,7 +624,9 @@ function EntryDetail({ entry, onEdit, onDelete, onClose }) {
       <div class="ko" style=${{"paddingTop": "6px"}}>${c}</div></div>`)}</div>`}
     ${examples.length > 0 && html`<div class="sec"><h3>例句</h3>${examples.map((ex, i) => html`
       <div class="ex" key=${i}><button class="icon-btn" aria-label="朗讀" onClick=${() => speak(ex.ko)}><i class="ph ph-speaker-simple-high"></i></button>
-      <div style=${{"paddingTop": "5px"}}><div class="ko">${ex.ko}</div>${ex.zh && html`<div>${ex.zh}</div>`}</div></div>`)}</div>`}
+      <div style=${{"paddingTop": "5px"}}><div class="ko">${ex.ko}</div>${romaText(ex.ko) && html`<div class="roma">${romaText(ex.ko)}</div>`}${ex.zh && html`<div>${ex.zh}</div>`}</div></div>`)}</div>`}
+    ${twins?.length > 0 && html`<div class="sec"><h3>${entry.deck ? '你撿過這個字' : '基礎詞彙也有這個字'}</h3>
+      ${twins.map(t => html`<p key=${t.id}>${t.meaning}${t.source?.title ? `｜${t.source.title}${t.source.detail ? ' ' + t.source.detail : ''}` : ''}</p>`)}</div>`}
     ${entry.notes && html`<div class="sec"><h3>我的筆記</h3><p>${entry.notes}</p></div>`}
     ${src.title && html`<div class="sec"><h3>出處</h3>
       <p><i class=${'ph ' + KIND_ICON[src.kind || 'other']}></i> ${src.title}${src.detail ? `｜${src.detail}` : ''}</p></div>`}
@@ -506,24 +684,28 @@ function Inbox({ inbox, entries, shared }) {
 }
 
 /* ── 快速記錄：설레다 / 心動 / 第3集 ── */
-function QuickAdd({ entries, onAdd }) {
+function QuickAdd({ entries, onAdd, baseByWord }) {
   const [text, setText] = useState('');
   const [title, setTitle] = useState(() => { try { return localStorage.getItem('shiyu:lastSource') || ''; } catch { return ''; } });
+  const quickTwin = baseByWord.get(wordKey(text.split(/\s*[/／]\s*/)[0]));
   const submit = () => {
-    const [ko, zh = '', detail = ''] = text.split(/\s*[/／]\s*/);
+    const [ko, zh = '', detail = '', example = ''] = text.split(/\s*[/／]\s*/);
     if (!ko?.trim()) return;
     const t = title.trim();
     const kind = entries.find(e => e.source?.title === t)?.source.kind || 'drama';
-    onAdd({ korean: ko.trim(), meaning: zh.trim(), source: { kind, title: t, detail: detail.trim() } });
+    const twin = baseByWord.get(wordKey(ko));
+    onAdd({ korean: ko.trim(), meaning: zh.trim() || twin?.meaning || '', examples: example.trim() || twin?.examples || '',
+      [LANG.extra.key]: twin?.[LANG.extra.key] || '', pos: twin?.pos || '', source: { kind, title: t, detail: detail.trim() } }, twin);
     setText('');
     try { localStorage.setItem('shiyu:lastSource', t); } catch {}
   };
   return html`<div class="quick">
     <div class="quick-row">
       <input class="main ko" value=${text} onInput=${e => setText(e.target.value)} onKeyDown=${e => e.key === 'Enter' && !e.isComposing && submit()}
-        placeholder="설레다 / 心動 / 第3集" aria-label="快速記錄" />
+        placeholder=${LANG.ph.quick} aria-label="快速記錄" />
       <button class="icon-btn" aria-label="記下" onClick=${submit}><i class="ph ph-plus-circle"></i></button>
     </div>
+    ${quickTwin && html`<div class="quick-hint"><i class="ph ph-books"></i>基礎詞彙也有：${quickTwin.meaning}${!text.split(/\s*[/／]\s*/)[1] ? '（意思和例句會自動帶入）' : ''}</div>`}
     <div class="quick-row" style=${{"alignItems": "center"}}>
       <small><i class="ph ph-television-simple"></i> 正在看</small>
       <input list="quick-src" value=${title} onInput=${e => setTitle(e.target.value)} placeholder="劇名或歌名" />
@@ -543,26 +725,37 @@ const gradeEntry = (e, ok) => {
   const level = ok ? Math.min((e.srsLevel ?? -1) + 1, INTERVALS.length - 1) : 0;
   return { id: e.id, srsLevel: level, srsDue: addDays(ok ? INTERVALS[level] : 1) };
 };
-const normKo = s => (s || '').replace(/[\s.,!?~·…'"“”]/g, '');
+const normKo = s => (s || '').replace(/[\s.,!?~·…'"“”。、！？]/g, '').toLowerCase();
 const words = entries => entries.filter(e => e.type === 'word' && e.korean && e.meaning);
 
 const MODES = [
   { key: 'card', icon: 'ph-cards', name: '單字卡', desc: '翻卡片，自己判斷記不記得' },
-  { key: 'choice', icon: 'ph-squares-four', name: '選擇題', desc: '看韓文，選出正確的意思' },
-  { key: 'dictation', icon: 'ph-ear', name: '聽寫', desc: '聽 Polly 唸，打出韓文' },
+  { key: 'choice', icon: 'ph-squares-four', name: '選擇題', desc: '看{L}，選出正確的意思' },
+  { key: 'dictation', icon: 'ph-ear', name: '聽寫', desc: '聽 Polly 唸，打出{L}' },
 ];
 const SCOPES = [['review', '今日複習'], ['mine', '我撿的'], ['nikl-a', '基礎詞彙'], ['all', '全部']];
 
 function buildQueue(entries, scope, count) {
   const all = words(entries);
   if (scope === 'review') return shuffle(all.filter(isDue)).slice(0, count);
-  const pool = all.filter(e => scope === 'all' || (scope === 'mine' ? !e.deck : e.deck === scope));
+  const mineWords = new Set(all.filter(e => !e.deck).map(e => wordKey(e.korean)));
+  // 「全部」時，同一個字在我撿的和基礎詞彙都有，只出我撿的那張
+  const pool = all.filter(e => scope === 'all' ? !(e.deck && mineWords.has(wordKey(e.korean))) : (scope === 'mine' ? !e.deck : e.deck === scope));
   const due = shuffle(pool.filter(isDue));
   // 沒練過的：基礎詞彙照常用程度排，從最常用的開始
   const fresh = pool.filter(e => !e.srsDue);
   const freshSorted = scope === 'nikl-a' ? fresh.sort((a, b) => (a.order || 0) - (b.order || 0)) : shuffle(fresh);
   const rest = shuffle(pool.filter(e => e.srsDue && !isDue(e)));
   return [...due, ...freshSorted, ...rest].slice(0, count);
+}
+
+function ExampleLine({ entry }) {
+  const ex = parseExamples(entry.examples)[0];
+  if (!ex) return null;
+  return html`<div class="ex-line" onClick=${e => e.stopPropagation()}>
+    <button class="icon-btn" aria-label="朗讀例句" onClick=${() => speak(ex.ko)}><i class="ph ph-speaker-simple-high"></i></button>
+    <div><div class="ko">${ex.ko}</div>${romaText(ex.ko) && html`<div class="roma">${romaText(ex.ko)}</div>`}${ex.zh && html`<div class="ex-zh">${ex.zh}</div>`}</div>
+  </div>`;
 }
 
 function Practice({ entries }) {
@@ -608,7 +801,6 @@ function Practice({ entries }) {
   const pick = opt => {
     if (picked) return;
     setPicked(opt.id);
-    setTimeout(() => answer(opt.id === cur.id), opt.id === cur.id ? 700 : 1500);
   };
   const check = () => {
     if (!typed.trim()) return;
@@ -622,11 +814,11 @@ function Practice({ entries }) {
         : html`<b>今天的複習都完成了</b><small>可以挑個範圍練新單字</small>`}</div>
     </div>
     <div class="field"><span>範圍</span>
-      <div class="seg">${SCOPES.map(([k, label]) => html`<button key=${k} class=${scope === k ? 'on' : ''} onClick=${() => setScope(k)}>${label}</button>`)}</div></div>
+      <div class="seg">${SCOPES.filter(([k]) => LANG.base || k !== 'nikl-a').map(([k, label]) => html`<button key=${k} class=${scope === k ? 'on' : ''} onClick=${() => setScope(k)}>${label}</button>`)}</div></div>
     <div class="field"><span>題數</span>
       <div class="seg">${[10, 20, 30].map(n => html`<button key=${n} class=${count === n ? 'on' : ''} onClick=${() => setCount(n)}>${n} 題</button>`)}</div></div>
     <div class="list">${MODES.map(m => html`<button class="row mode-row" key=${m.key} onClick=${() => { setMode(m.key); start(); }}>
-      <i class=${'ph ' + m.icon}></i><div><div class="mode-name">${m.name}</div><div class="mode-desc">${m.desc}</div></div>
+      <i class=${'ph ' + m.icon}></i><div><div class="mode-name">${m.name}</div><div class="mode-desc">${m.desc.replace('{L}', LANG.name)}</div></div>
       <i class="ph ph-caret-right"></i></button>`)}</div>
   </div>`;
 
@@ -639,7 +831,7 @@ function Practice({ entries }) {
         <small>${right} / ${results.length} 題答對</small><//>
       <div class="score"><b>${pct}</b><span>分</span></div>
       ${wrong.length > 0 && html`<div class="list">${wrong.map(e => html`<div class="row" key=${e.id}>
-        <div class="row-head"><span class="row-ko">${e.korean}</span>${e.hanja && html`<span class="hanja">${e.hanja}</span>`}
+        <div class="row-head"><span class="row-ko">${e.korean}</span>${romaOf(e) && html`<span class="roma">${romaOf(e)}</span>`}${extraOf(e) && html`<span class="hanja">${extraOf(e)}</span>`}
           <button class="icon-btn" style=${{ marginLeft: 'auto' }} aria-label="朗讀" onClick=${() => speak(e.korean)}><i class="ph ph-speaker-simple-high"></i></button></div>
         <div class="row-zh">${e.meaning}</div></div>`)}</div>`}
       <div class="done-actions">
@@ -659,13 +851,15 @@ function Practice({ entries }) {
     ${mode === 'card' && html`<div>
       <button class="quiz-card" onClick=${() => setFlipped(f => !f)}>
         <div class="quiz-ko">${cur.korean}</div>
+        ${romaOf(cur) && html`<div class="roma">${romaOf(cur)}</div>`}
         ${flipped ? html`<div class="quiz-back">
-            ${cur.hanja && html`<div class="hanja">${cur.hanja}</div>`}
+            ${extraOf(cur) && html`<div class="hanja">${extraOf(cur)}</div>`}
             <div class="quiz-zh">${cur.meaning}</div>
             ${cur.pos && html`<div class="mode-desc">${cur.pos}</div>`}
           </div>`
           : html`<div class="mode-desc">點一下看意思</div>`}
       </button>
+      ${flipped && html`<${ExampleLine} entry=${cur} />`}
       <div class="quiz-tools"><button class="btn" onClick=${() => speak(cur.korean)}><i class="ph ph-speaker-high"></i>朗讀</button></div>
       ${flipped && html`<div class="done-actions row2">
         <button class="btn forgot" onClick=${() => answer(false)}><i class="ph ph-x-circle"></i>忘了</button>
@@ -676,12 +870,15 @@ function Practice({ entries }) {
     ${mode === 'choice' && html`<div>
       <div class="quiz-card static">
         <div class="quiz-ko">${cur.korean}</div>
+        ${romaOf(cur) && html`<div class="roma">${romaOf(cur)}</div>`}
         <button class="btn" onClick=${() => speak(cur.korean)}><i class="ph ph-speaker-high"></i>朗讀</button>
+        ${picked && html`<${ExampleLine} entry=${cur} />`}
       </div>
       <div class="options">${options.map(o => {
         const state = !picked ? '' : o.id === cur.id ? ' right' : o.id === picked ? ' wrong' : ' dim';
         return html`<button key=${o.id} class=${'opt' + state} onClick=${() => pick(o)}>${o.meaning}</button>`;
       })}</div>
+      ${picked && html`<div class="done-actions"><button class="btn primary" onClick=${() => answer(picked === cur.id)}>下一題</button></div>`}
     </div>`}
 
     ${mode === 'dictation' && html`<div>
@@ -690,7 +887,7 @@ function Practice({ entries }) {
         <div class="mode-desc">${hint ? `提示：${cur.meaning}` : html`<button class="link-btn" onClick=${() => setHint(true)}>看中文提示</button>`}</div>
       </div>
       <div class="dict-input">
-        <input class="ko" lang="ko" value=${typed} disabled=${checked !== null} placeholder="用韓文鍵盤輸入"
+        <input class="ko" lang=${LANG_CODE} value=${typed} disabled=${checked !== null} placeholder=${`用${LANG.name}鍵盤輸入`}
           onInput=${e => setTyped(e.target.value)} onKeyDown=${e => e.key === 'Enter' && !e.isComposing && check()} />
       </div>
       ${checked === null
@@ -699,7 +896,8 @@ function Practice({ entries }) {
             <button class="btn primary" onClick=${check}>對答案</button></div>`
         : html`<div class=${'dict-result ' + (checked ? 'ok' : 'ng')}>
             <b>${checked ? '答對了！' : '正確答案'}</b>
-            <div class="quiz-ko small">${cur.korean}</div><div>${cur.meaning}</div>
+            <div class="quiz-ko small">${cur.korean}</div>${romaOf(cur) && html`<div class="roma">${romaOf(cur)}</div>`}<div>${cur.meaning}</div>
+            <${ExampleLine} entry=${cur} />
           </div>
           <div class="done-actions"><button class="btn primary" onClick=${() => answer(checked)}>下一題</button></div>`}
     </div>`}
@@ -717,9 +915,28 @@ function readShared() {
   if (!url && found) url = found[0];
   if (url) text = text.replace(url, '').trim();
   text = text.replace(/^["“「『]+|["”」』]+$/g, '').trim();
-  // 框選一小段韓文分享過來 → 直接開新增單字；其他 → 收件匣
-  if (text && /[\uAC00-\uD7A3]/.test(text) && text.length <= 80) return { kind: 'word', text, url, title };
+  // 框選一小段外語分享過來 → 直接開新增單字；其他 → 收件匣
+  const lang = detectLang(text);
+  if (text && text.length <= 80 && (lang || (!LANGS[loadPref('lang', 'ko')]?.nonLatin && text.length <= 40 && !found)))
+    return { kind: 'word', text, url, title, lang: lang || loadPref('lang', 'ko') };
   return { kind: 'inbox', url, note: text || title };
+}
+
+function LangSheet({ current, enabled, counts, onPick, onAdd, onHide, onClose }) {
+  const others = LANG_ORDER.filter(c => !enabled.includes(c));
+  return html`<${Sheet} title="切換語言" onClose=${onClose}>
+    <div class="list">${enabled.map(c => html`<button key=${c} class=${'row lang-row' + (c === current ? ' on' : '')} onClick=${() => onPick(c)}>
+      <span class="scarf-dot" style=${{ background: LANGS[c].scarf }}></span>
+      <span>${LANGS[c].name}</span>
+      <small>${counts[c] || 0} 張</small>
+      ${c === current && html`<i class="ph ph-check"></i>`}
+    </button>`)}</div>
+    ${others.length > 0 && html`<div class="sec" style=${{ marginTop: '14px' }}><h3>新增語言</h3>
+      <div class="lang-add">${others.map(c => html`<button key=${c} class="chip" onClick=${() => onAdd(c)}>
+        <span class="scarf-dot" style=${{ background: LANGS[c].scarf }}></span>${LANGS[c].name}</button>`)}</div></div>`}
+    ${enabled.length > 1 && !counts[current] && current !== 'ko' && html`<div class="sec">
+      <button class="btn danger" onClick=${() => onHide(current)}><i class="ph ph-eye-slash"></i>隱藏${LANGS[current].name}</button></div>`}
+  <//>`;
 }
 
 function App() {
@@ -728,6 +945,10 @@ function App() {
   const [entries, setEntries] = useState([]);
   const [inbox, setInbox] = useState([]);
   const [shared] = useState(readShared);
+  const [lang, setLang] = useState(() => shared?.kind === 'word' ? shared.lang : loadPref('lang', 'ko'));
+  const [enabled, setEnabled] = useState(() => uniq([...loadPref('langs', ['ko']), lang]));
+  const [langSheet, setLangSheet] = useState(false);
+  applyLang(lang);
   const [tab, setTab] = useState(shared?.kind === 'inbox' ? 'inbox' : 'word');
   const [q, setQ] = useState('');
   const [tag, setTag] = useState('');
@@ -736,7 +957,7 @@ function App() {
   const [importing, setImporting] = useState(false);
   const [viewId, setViewId] = useState(null);
   const [editing, setEditing] = useState(() => shared?.kind === 'word'
-    ? { type: 'word', korean: shared.text, resources: shared.url ? [{ url: shared.url, note: shared.title }] : [] }
+    ? { type: 'word', lang: shared.lang, korean: shared.text, resources: shared.url ? [{ url: shared.url, note: shared.title }] : [] }
     : null);
 
   useEffect(() => {
@@ -747,24 +968,39 @@ function App() {
     }).catch(err => setError('連線失敗：' + err.message));
     return () => unsubs.forEach(u => u && u());
   }, []);
-  useEffect(() => { setTag(''); setSrc(''); }, [tab, deck]);
+  useEffect(() => { setTag(''); setSrc(''); }, [tab, deck, lang]);
+  useEffect(() => { savePref('lang', lang); }, [lang]);
+  useEffect(() => { savePref('langs', enabled); }, [enabled]);
 
-  const isBase = tab === 'word' && deck !== 'mine';
-  const ofTab = entries.filter(e => e.type === tab && (tab !== 'word' || (isBase ? e.deck === deck : !e.deck)));
-  const baseCount = entries.filter(e => e.deck === 'nikl-a').length;
-  const dueCount = words(entries).filter(isDue).length;
+  const counts = entries.reduce((m, e) => (m[langOf(e)] = (m[langOf(e)] || 0) + 1, m), {});
+  const shownLangs = uniq([...enabled, ...LANG_ORDER.filter(c => counts[c])]);
+  const pickLang = c => { setLang(c); setDeck('mine'); setLangSheet(false); };
+  const addLang = c => { setEnabled(v => uniq([...v, c])); pickLang(c); };
+  const hideLang = c => { const rest = enabled.filter(x => x !== c); setEnabled(rest); pickLang(rest[0] || 'ko'); };
+  const all = entries.filter(e => langOf(e) === lang);
+  const baseByWord = new Map(all.filter(e => e.deck).map(e => [wordKey(e.korean), e]));
+  const mineByWord = all.filter(e => !e.deck).reduce((m, e) => m.set(wordKey(e.korean), [...(m.get(wordKey(e.korean)) || []), e]), new Map());
+  const twinsOf = e => e.type !== 'word' ? [] : e.deck ? (mineByWord.get(wordKey(e.korean)) || []) : [baseByWord.get(wordKey(e.korean))].filter(Boolean);
+
+  const isBase = tab === 'word' && !!LANG.base && deck !== 'mine';
+  const ofTab = all.filter(e => e.type === tab && (tab !== 'word' || (isBase ? e.deck === deck : !e.deck)));
+  const baseCount = all.filter(e => e.deck === 'nikl-a').length;
+  const dueCount = words(all).filter(isDue).length;
   const sources = uniq(ofTab.map(e => e.source?.title));
   const tags = uniq(ofTab.flatMap(e => e.tags || []));
   const shown = useMemo(() => ofTab
     .filter(e => !tag || (e.tags || []).includes(tag))
     .filter(e => !src || e.source?.title === src)
-    .filter(e => !q || [e.korean, e.meaning, e.hanja, e.romanization, e.notes, e.formula, e.examples, e.conjugations]
+    .filter(e => !q || [e.korean, e.meaning, extraOf(e), romaOf(e), e.notes, e.formula, e.examples, e.conjugations]
       .join(' ').toLowerCase().includes(q.toLowerCase()))
-    .sort((a, b) => isBase ? (a.order || 0) - (b.order || 0) : 0), [entries, tab, deck, tag, src, q]);
+    .sort((a, b) => isBase ? (a.order || 0) - (b.order || 0) : 0), [entries, tab, deck, tag, src, q, lang]);
   const viewing = entries.find(e => e.id === viewId);
 
   const saveEntry = async d => { await store.save('entries', d); setEditing(null); };
-  const quickAdd = async d => { await store.save('entries', { ...emptyEntry(tab), ...d }); toast(`Polly 記住了：${d.korean}`); };
+  const quickAdd = async (d, twin) => {
+    await store.save('entries', { ...emptyEntry(tab), ...d });
+    toast(twin ? `Polly 記住了：${d.korean}（基礎詞彙也有這個字）` : `Polly 記住了：${d.korean}`);
+  };
   const importBase = async () => {
     if (!confirm('匯入國立國語院「學習用詞彙」A 級單字？')) return;
     setImporting(true);
@@ -772,11 +1008,28 @@ function App() {
       const res = await fetch('vocab-nikl-a.json');
       if (!res.ok) throw new Error('找不到詞彙檔');
       const data = await res.json();
-      await store.saveMany('entries', data.entries.map(({ korean, meaning, hanja, pos, notes, order }) =>
-        ({ ...emptyEntry('word'), korean, meaning, hanja, pos, notes, order, deck: data.deck })));
+      await store.saveMany('entries', data.entries.map(({ korean, meaning, hanja, pos, notes, order, examples }) =>
+        ({ ...emptyEntry('word', 'ko'), korean, meaning, hanja, pos, notes, order, examples: examples || '', deck: data.deck })));
       toast(`Polly 記住了 ${data.entries.length} 個基礎單字`);
     } catch (err) {
       toast('匯入失敗：' + err.message);
+    } finally {
+      setImporting(false);
+    }
+  };
+  const needExamples = all.filter(e => e.deck === 'nikl-a' && !e.examples).length;
+  const addExamples = async () => {
+    setImporting(true);
+    try {
+      const res = await fetch('vocab-nikl-a.json');
+      if (!res.ok) throw new Error('找不到詞彙檔');
+      const byOrder = new Map((await res.json()).entries.map(e => [e.order, e.examples]));
+      const updates = all.filter(e => e.deck === 'nikl-a' && !e.examples && byOrder.get(e.order))
+        .map(e => ({ id: e.id, examples: byOrder.get(e.order) }));
+      await store.updateMany('entries', updates);
+      toast(`補上了 ${updates.length} 個例句`);
+    } catch (err) {
+      toast('更新失敗：' + err.message);
     } finally {
       setImporting(false);
     }
@@ -788,28 +1041,32 @@ function App() {
 
   return html`<div class="wrap">
     <header class="top">
-      <span class="brand-wrap"><${Polly} head size=${40} /><span class="brand">學舌</span></span><span class="brand-sub">Polly · 韓語</span>
+      <span class="brand-wrap"><${Polly} head size=${40} /><span class="brand">學舌</span></span><button class="lang-btn" onClick=${() => setLangSheet(true)} aria-label="切換語言"><span class="scarf-dot"></span>${LANG.name}<i class="ph ph-caret-down"></i></button>
       ${!CLOUD && html`<span class="mode">本機模式</span>`}
     </header>
 
-    ${tab === 'practice' ? html`<${Practice} entries=${entries} />` : tab === 'inbox' ? html`<${Inbox} inbox=${inbox} entries=${entries} shared=${shared?.kind === 'inbox' ? shared : null} />` : html`
-      ${tab === 'word' && html`<div class="seg deck-seg">
+    ${tab === 'practice' ? html`<${Practice} key=${lang} entries=${all} />` : tab === 'inbox' ? html`<${Inbox} inbox=${inbox} entries=${entries} shared=${shared?.kind === 'inbox' ? shared : null} />` : html`
+      ${tab === 'word' && LANG.base && html`<div class="seg deck-seg">
         <button class=${deck === 'mine' ? 'on' : ''} onClick=${() => setDeck('mine')}>我撿的</button>
         <button class=${deck === 'nikl-a' ? 'on' : ''} onClick=${() => setDeck('nikl-a')}>基礎詞彙${baseCount ? ` ${baseCount}` : ''}</button>
       </div>`}
-      ${!isBase && html`<${QuickAdd} entries=${entries} onAdd=${quickAdd} />`}
+      ${!isBase && html`<${QuickAdd} key=${lang} entries=${all} onAdd=${quickAdd} baseByWord=${baseByWord} />`}
+      ${isBase && needExamples > 0 && html`<div class="update-banner"><i class="ph ph-sparkle"></i>
+        <span>基礎詞彙有例句可以補上了</span>
+        <button class="btn" disabled=${importing} onClick=${addExamples}>${importing ? '更新中…' : '補上例句'}</button></div>`}
       <div class="search"><i class="ph ph-magnifying-glass"></i>
-        <input value=${q} onInput=${e => setQ(e.target.value)} placeholder=${tab === 'word' ? '搜尋單字、意思、漢字' : '搜尋句型、例句'} /></div>
+        <input value=${q} onInput=${e => setQ(e.target.value)} placeholder=${tab === 'word' ? `搜尋單字、意思、${LANG.extra.label}` : '搜尋句型、例句'} /></div>
       ${sources.length > 0 && html`<div class="chips">${sources.map(s => html`
         <button key=${s} class=${'chip' + (src === s ? ' on' : '')} onClick=${() => setSrc(src === s ? '' : s)}>${s}</button>`)}</div>`}
       ${tags.length > 0 && html`<div class="chips">${tags.map(t => html`
         <button key=${t} class=${'chip' + (tag === t ? ' on' : '')} onClick=${() => setTag(tag === t ? '' : t)}>#${t}</button>`)}</div>`}
       ${shown.length ? html`<div class="list">${shown.map(e => html`
         <button class="row" key=${e.id} onClick=${() => setViewId(e.id)}>
-          <div class="row-head"><span class="row-ko">${e.korean}</span>${e.hanja && html`<span class="hanja">${e.hanja}</span>`}</div>
+          <div class="row-head"><span class="row-ko">${e.korean}</span>${romaOf(e) && html`<span class="roma">${romaOf(e)}</span>`}${extraOf(e) && html`<span class="hanja">${extraOf(e)}</span>`}
+            ${tab === 'word' && twinsOf(e).length > 0 && html`<span class=${'twin' + (e.deck ? ' mine' : '')}>${e.deck ? '撿過' : '基礎'}</span>`}</div>
           <div class="row-zh">${e.meaning}</div>
           <div class="meta">
-            ${e.level && html`<span class=${'lv ' + LEVELS[e.level]}>${e.level}</span>`}
+            ${e.level && html`<span class=${'lv ' + LANG.levels[e.level]}>${e.level}</span>`}
             ${isBase && e.pos && html`<span>${e.pos}</span>`}
             ${e.source?.title && html`<span><i class=${'ph ' + KIND_ICON[e.source.kind || 'other']}></i> ${e.source.title}${e.source.detail ? ' ' + e.source.detail : ''}</span>`}
             ${(e.resources || []).length > 0 && html`<span><i class="ph ph-link"></i> ${e.resources.length}</span>`}
@@ -820,7 +1077,7 @@ function App() {
             ? html`<${PollySays}>要不要先學最常用的 925 個單字？<small>韓國國立國語院整理的初級詞彙，已附中文意思和漢字</small><//>
               <button class="btn primary import-btn" disabled=${importing} onClick=${importBase}><i class="ph ph-download-simple"></i>${importing ? '匯入中…' : '匯入基礎詞彙'}</button>`
           : tab === 'word'
-            ? html`<${PollySays}>還沒有單字耶，教我說點什麼吧？<small>在上面輸入「설레다 / 心動 / 第3集」</small><//>`
+            ? html`<${PollySays}>還沒有單字耶，教我說點什麼吧？<small>在上面輸入「${LANG.ph.quick}」</small><//>`
             : html`<${PollySays}>還沒有句型耶<small>點右下角，新增第一個句型</small><//>`}
       ${isBase && baseCount > 0 && html`<p class="credit">출처：국립국어원「한국어 학습용 어휘 목록」（2003），공공누리 제1유형</p>`}
       <button class="fab" aria-label="新增" onClick=${() => setEditing({ type: tab })}><i class="ph ph-plus"></i></button>
@@ -835,10 +1092,12 @@ function App() {
         </button>`)}
     </div></nav>
 
-    ${viewing && html`<${EntryDetail} entry=${viewing} onClose=${() => setViewId(null)}
+    ${viewing && html`<${EntryDetail} entry=${viewing} twins=${twinsOf(viewing)} onClose=${() => setViewId(null)}
       onEdit=${() => { setEditing(viewing); setViewId(null); }} onDelete=${() => del(viewing)} />`}
     ${editing && html`<${EntryForm} initial=${editing} onClose=${() => setEditing(null)} onSave=${saveEntry}
-      sourceTitles=${uniq(entries.map(e => e.source?.title))} />`}
+      sourceTitles=${uniq(all.map(e => e.source?.title))} baseByWord=${baseByWord} />`}
+    ${langSheet && html`<${LangSheet} current=${lang} enabled=${shownLangs} counts=${counts}
+      onPick=${pickLang} onAdd=${addLang} onHide=${hideLang} onClose=${() => setLangSheet(false)} />`}
   </div>`;
 }
 
