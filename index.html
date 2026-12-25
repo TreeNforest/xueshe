@@ -463,8 +463,8 @@ async function speak(text) {
   }, 60);
 }
 
-const KINDS = { drama: '戲劇', song: '歌曲', variety: '綜藝', other: '其他' };
-const KIND_ICON = { drama: 'ph-television-simple', song: 'ph-music-notes', variety: 'ph-microphone-stage', other: 'ph-bookmark-simple' };
+const KINDS = { drama: '戲劇', song: '歌曲', variety: '綜藝', course: '課程', other: '其他' };
+const KIND_ICON = { drama: 'ph-television-simple', song: 'ph-music-notes', variety: 'ph-microphone-stage', course: 'ph-graduation-cap', other: 'ph-bookmark-simple' };
 
 const emptyEntry = (type, lang = LANG_CODE) => ({
   type, lang, korean: '', romanization: '', meaning: '', hanja: '', pos: '', level: '',
@@ -684,7 +684,42 @@ function Inbox({ inbox, entries, shared }) {
 }
 
 /* ── 快速記錄：설레다 / 心動 / 第3集 ── */
-function QuickAdd({ entries, onAdd, baseByWord }) {
+/* ── 批次匯入：一行一個字，格式同快速記錄 ── */
+const splitLine = l => l.split(/\s*[/／]\s*/);
+function BatchImport({ entries, onImport, onClose }) {
+  const [text, setText] = useState('');
+  const [title, setTitle] = useState('Duolingo');
+  const [kind, setKind] = useState('course');
+  const [busy, setBusy] = useState(false);
+  const have = new Set(entries.filter(e => !e.deck).map(e => wordKey(e.korean)));
+  const parsed = lines(text).map(splitLine).filter(([w]) => w && w.trim());
+  const seen = new Set();
+  const fresh = parsed.filter(([w]) => { const k = wordKey(w); if (have.has(k) || seen.has(k)) return false; seen.add(k); return true; });
+  const submit = async () => {
+    if (!fresh.length) return;
+    setBusy(true);
+    await onImport(fresh.map(([w, zh = '', detail = '', example = '']) => ({
+      korean: w.trim(), meaning: zh.trim(), examples: example.trim(),
+      source: { kind, title: title.trim(), detail: detail.trim() } })));
+    setBusy(false); onClose();
+  };
+  return html`<${Sheet} title="批次匯入" onClose=${onClose}
+      footer=${html`<button class="btn primary" disabled=${busy || !fresh.length} onClick=${submit}>
+        <i class="ph ph-download-simple"></i>${busy ? '匯入中…' : `匯入 ${fresh.length} 個單字`}</button>`}>
+    <p class="mode-desc" style=${{ margin: '0 0 12px', lineHeight: 1.7 }}>一行一個字，格式跟快速記錄一樣：<br/>單字 / 意思 / 出處細節 / 例句｜例句翻譯<br/>後面的欄位可以省略。已經有的字會自動略過。</p>
+    <${Field} label=${`貼上${LANG.name}單字`}>
+      <textarea class="ko" style=${{ minHeight: '220px' }} value=${text} onInput=${e => setText(e.target.value)}
+        placeholder=${LANG.ph.quick + '\n' + LANG.ph.quick}></textarea><//>
+    <div class="grid2">
+      <${Field} label="出處類型"><select value=${kind} onChange=${e => setKind(e.target.value)}>
+        ${Object.entries(KINDS).map(([k, v]) => html`<option key=${k} value=${k}>${v}</option>`)}</select><//>
+      <${Field} label="出處名稱"><input value=${title} onInput=${e => setTitle(e.target.value)} placeholder="Duolingo" /><//>
+    </div>
+    ${parsed.length > 0 && html`<p class="mode-desc">共 ${parsed.length} 行，會新增 ${fresh.length} 個${parsed.length > fresh.length ? `，略過 ${parsed.length - fresh.length} 個重複` : ''}</p>`}
+  <//>`;
+}
+
+function QuickAdd({ entries, onAdd, baseByWord, onBatch }) {
   const [text, setText] = useState('');
   const [title, setTitle] = useState(() => { try { return localStorage.getItem('shiyu:lastSource') || ''; } catch { return ''; } });
   const quickTwin = baseByWord.get(wordKey(text.split(/\s*[/／]\s*/)[0]));
@@ -704,6 +739,7 @@ function QuickAdd({ entries, onAdd, baseByWord }) {
       <input class="main ko" value=${text} onInput=${e => setText(e.target.value)} onKeyDown=${e => e.key === 'Enter' && !e.isComposing && submit()}
         placeholder=${LANG.ph.quick} aria-label="快速記錄" />
       <button class="icon-btn" aria-label="記下" onClick=${submit}><i class="ph ph-plus-circle"></i></button>
+      <button class="icon-btn" aria-label="批次匯入" onClick=${onBatch}><i class="ph ph-list-plus"></i></button>
     </div>
     ${quickTwin && html`<div class="quick-hint"><i class="ph ph-books"></i>基礎詞彙也有：${quickTwin.meaning}${!text.split(/\s*[/／]\s*/)[1] ? '（意思和例句會自動帶入）' : ''}</div>`}
     <div class="quick-row" style=${{"alignItems": "center"}}>
@@ -948,6 +984,7 @@ function App() {
   const [lang, setLang] = useState(() => shared?.kind === 'word' ? shared.lang : loadPref('lang', 'ko'));
   const [enabled, setEnabled] = useState(() => uniq([...loadPref('langs', ['ko']), lang]));
   const [langSheet, setLangSheet] = useState(false);
+  const [batch, setBatch] = useState(false);
   applyLang(lang);
   const [tab, setTab] = useState(shared?.kind === 'inbox' ? 'inbox' : 'word');
   const [q, setQ] = useState('');
@@ -997,6 +1034,10 @@ function App() {
   const viewing = entries.find(e => e.id === viewId);
 
   const saveEntry = async d => { await store.save('entries', d); setEditing(null); };
+  const batchImport = async list => {
+    await store.saveMany('entries', list.map(d => ({ ...emptyEntry('word'), ...d })));
+    toast(`Polly 記住了 ${list.length} 個單字`);
+  };
   const quickAdd = async (d, twin) => {
     await store.save('entries', { ...emptyEntry(tab), ...d });
     toast(twin ? `Polly 記住了：${d.korean}（基礎詞彙也有這個字）` : `Polly 記住了：${d.korean}`);
@@ -1050,7 +1091,7 @@ function App() {
         <button class=${deck === 'mine' ? 'on' : ''} onClick=${() => setDeck('mine')}>我撿的</button>
         <button class=${deck === 'nikl-a' ? 'on' : ''} onClick=${() => setDeck('nikl-a')}>基礎詞彙${baseCount ? ` ${baseCount}` : ''}</button>
       </div>`}
-      ${!isBase && html`<${QuickAdd} key=${lang} entries=${all} onAdd=${quickAdd} baseByWord=${baseByWord} />`}
+      ${!isBase && html`<${QuickAdd} key=${lang} entries=${all} onAdd=${quickAdd} baseByWord=${baseByWord} onBatch=${() => setBatch(true)} />`}
       ${isBase && needExamples > 0 && html`<div class="update-banner"><i class="ph ph-sparkle"></i>
         <span>基礎詞彙有例句可以補上了</span>
         <button class="btn" disabled=${importing} onClick=${addExamples}>${importing ? '更新中…' : '補上例句'}</button></div>`}
@@ -1096,6 +1137,7 @@ function App() {
       onEdit=${() => { setEditing(viewing); setViewId(null); }} onDelete=${() => del(viewing)} />`}
     ${editing && html`<${EntryForm} initial=${editing} onClose=${() => setEditing(null)} onSave=${saveEntry}
       sourceTitles=${uniq(all.map(e => e.source?.title))} baseByWord=${baseByWord} />`}
+    ${batch && html`<${BatchImport} entries=${all} onImport=${batchImport} onClose=${() => setBatch(false)} />`}
     ${langSheet && html`<${LangSheet} current=${lang} enabled=${shownLangs} counts=${counts}
       onPick=${pickLang} onAdd=${addLang} onHide=${hideLang} onClose=${() => setLangSheet(false)} />`}
   </div>`;
